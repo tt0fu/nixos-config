@@ -335,6 +335,7 @@ in
   };
 
   sandbox_permissions = {
+    allow_unsandboxed = true;
     network_hosts = [
       "github.com"
       "*.github.com"
