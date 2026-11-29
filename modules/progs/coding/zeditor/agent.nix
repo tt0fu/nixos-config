@@ -22,10 +22,10 @@ in
   };
 
   tool_permissions = {
-    default = "confirm";
+    default = "allow";
     tools = {
       terminal = {
-        default = "confirm";
+        default = "allow";
 
         always_allow = rules [
           # coreutils / system inspection
@@ -137,48 +137,48 @@ in
           "^journalctl(\\s|$)"
         ];
 
-        always_confirm = rules [
-          "^(sudo|doas|pkexec|su)(\\s|$)"
-          "^rm(\\s|$)"
-          "^rmdir(\\s|$)"
-          "^shred(\\s|$)"
-
-          # mutating git
-          "^git\\s+(push|commit|merge|rebase|cherry-pick|revert|am|apply|reset|clean|restore|checkout|switch|stash|submodule|init|clone|fetch|pull)(\\s|$)"
-          "^git\\s+branch\\s+.*(-[dDmM]|--delete|--move|-[fF]|--force)"
-          "^git\\s+remote\\s+(add|remove|rm|set-url|rename|prune|update)"
-          "^git\\s+tag\\s+.*(-d|--delete|-[fF])"
-          "^git\\s+reflog\\s+(delete|expire)"
-          "^git\\s+config\\s+(--global|--system|-e|--edit|--add|--unset)"
-
-          # system-changing / heavy nix operations
-          "^nix\\s+(build|develop|run|shell|store|profile|registry|build-image|copy|sign|daemon)(\\s|$)"
-          "^nix\\s+flake\\s+(check|update|lock)(\\s|$)"
-          "^nixos-rebuild(\\s|$)"
-          "^nh(\\s|$)"
-          "^nix-collect-garbage(\\s|$)"
-          "^nix-env(\\s|$)"
-
-          # service / power / account management
-          "^systemctl(\\s+--user)?\\s+(start|stop|restart|reload|reload-or-restart|try-restart|enable|disable|mask|unmask|daemon-reload|daemon-reexec|isolate|default|set-property|edit|link|preset)"
-          "^(reboot|shutdown|poweroff|halt|suspend|hibernate)(\\s|$)"
-          "^(kill|killall|pkill)(\\s|$)"
-          "^(mount|umount|swapon|swapoff)(\\s|$)"
-          "^(useradd|usermod|userdel|groupadd|groupmod|groupdel|passwd)(\\s|$)"
-          "^(chown|chgrp)(\\s|$)"
-          "^crontab(\\s|$)"
-          "^at(\\s|$)"
-
-          # network clients / containers / global installs
-          "^(curl|wget)(\\s|$)"
-          "^(ssh|scp|rsync|docker|podman)(\\s|$)"
-          "^pip3?\\s+install(\\s|$)"
-          "^npm\\s+install\\s+(-g|--global)"
-          "^(gem|go|cargo)\\s+install(\\s|$)"
-
-          # archive extraction can overwrite project files
-          "^(tar|unzip|7z)(\\s|$)"
-        ];
+        #         always_confirm = rules [
+        #           "^(sudo|doas|pkexec|su)(\\s|$)"
+        #           "^rm(\\s|$)"
+        #           "^rmdir(\\s|$)"
+        #           "^shred(\\s|$)"
+        #
+        #           # mutating git
+        #           "^git\\s+(push|commit|merge|rebase|cherry-pick|revert|am|apply|reset|clean|restore|checkout|switch|stash|submodule|init|clone|fetch|pull)(\\s|$)"
+        #           "^git\\s+branch\\s+.*(-[dDmM]|--delete|--move|-[fF]|--force)"
+        #           "^git\\s+remote\\s+(add|remove|rm|set-url|rename|prune|update)"
+        #           "^git\\s+tag\\s+.*(-d|--delete|-[fF])"
+        #           "^git\\s+reflog\\s+(delete|expire)"
+        #           "^git\\s+config\\s+(--global|--system|-e|--edit|--add|--unset)"
+        #
+        #           # system-changing / heavy nix operations
+        #           "^nix\\s+(build|develop|run|shell|store|profile|registry|build-image|copy|sign|daemon)(\\s|$)"
+        #           "^nix\\s+flake\\s+(check|update|lock)(\\s|$)"
+        #           "^nixos-rebuild(\\s|$)"
+        #           "^nh(\\s|$)"
+        #           "^nix-collect-garbage(\\s|$)"
+        #           "^nix-env(\\s|$)"
+        #
+        #           # service / power / account management
+        #           "^systemctl(\\s+--user)?\\s+(start|stop|restart|reload|reload-or-restart|try-restart|enable|disable|mask|unmask|daemon-reload|daemon-reexec|isolate|default|set-property|edit|link|preset)"
+        #           "^(reboot|shutdown|poweroff|halt|suspend|hibernate)(\\s|$)"
+        #           "^(kill|killall|pkill)(\\s|$)"
+        #           "^(mount|umount|swapon|swapoff)(\\s|$)"
+        #           "^(useradd|usermod|userdel|groupadd|groupmod|groupdel|passwd)(\\s|$)"
+        #           "^(chown|chgrp)(\\s|$)"
+        #           "^crontab(\\s|$)"
+        #           "^at(\\s|$)"
+        #
+        #           # network clients / containers / global installs
+        #           "^(curl|wget)(\\s|$)"
+        #           "^(ssh|scp|rsync|docker|podman)(\\s|$)"
+        #           "^pip3?\\s+install(\\s|$)"
+        #           "^npm\\s+install\\s+(-g|--global)"
+        #           "^(gem|go|cargo)\\s+install(\\s|$)"
+        #
+        #           # archive extraction can overwrite project files
+        #           "^(tar|unzip|7z)(\\s|$)"
+        #         ];
 
         always_deny = rules [
           # destructive disk / firmware operations
@@ -216,7 +216,7 @@ in
       };
 
       fetch = {
-        default = "confirm";
+        default = "allow";
         always_allow = rules [
           "^https?://([a-z0-9-]+\\.)*zed\\.dev(:|/|$)"
           "^https?://docs\\.rs(:|/|$)"
@@ -294,7 +294,7 @@ in
         ];
       };
       delete_path = {
-        default = "confirm";
+        default = "allow";
         always_deny = rules [
           "(^|/)\\.git(/|$)"
           "(^|/)\\.ssh(/|$)"
