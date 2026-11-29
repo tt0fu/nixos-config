@@ -21,7 +21,6 @@
     {
       config,
       pkgs,
-      userSettings,
       ...
     }:
     {
