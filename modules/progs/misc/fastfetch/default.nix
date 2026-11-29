@@ -42,6 +42,6 @@
           ];
         };
       };
-      programs.bash.initExtra = "fastfetch";
+      # programs.bash.initExtra = "fastfetch";
     };
 }
