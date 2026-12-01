@@ -61,6 +61,7 @@
             show_sign_in = false;
           };
           ui_font_size = style.font.size;
+          use_podman = true;
           vim_mode = false;
           session.restore_unsaved_buffers = false;
         };
