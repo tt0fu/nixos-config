@@ -303,6 +303,12 @@
                 }
                 {
                   _args = [
+                    "SUPER + ALT + P"
+                    (lib.generators.mkLuaInline ''hl.dsp.submap("passthrough")'')
+                  ];
+                }
+                {
+                  _args = [
                     "XF86AudioLowerVolume"
                     (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-\")")
                   ];
@@ -445,6 +451,14 @@
               #   };
               # };
             };
+            submaps.passthrough.settings.bind = [
+              {
+                _args = [
+                  "SUPER + ALT + P"
+                  (lib.generators.mkLuaInline ''hl.dsp.submap("reset")'')
+                ];
+              }
+            ];
           };
         };
       };
