@@ -81,7 +81,7 @@
           follows = "nixpkgs";
         };
       };
-      url = "github:tt0fu/rbxport/nix-source-package";
+      url = "github:chrisle/rbxport";
     };
     zen-browser = {
       inputs = {
