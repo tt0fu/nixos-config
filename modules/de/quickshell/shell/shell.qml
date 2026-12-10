@@ -26,6 +26,7 @@ ShellRoot {
         GlobalState.trayMenuOwner = null;
         GlobalState.clockDateShown = false;
         GlobalState.audioAdvancedOpened = false;
+        GlobalState.networkAdvancedOpened = false;
         lockContext.currentText = "";
         GlobalState.locked = true;
     }
@@ -102,7 +103,7 @@ ShellRoot {
         property real bottomEdge: 15
 
         property var trayHosts: []
-        property var zoneHosts: [clipboardZone, launcherZone, notificationsZone, clockDateZone, audioAdvancedZone].concat(trayHosts)
+        property var zoneHosts: [clipboardZone, launcherZone, notificationsZone, clockDateZone, audioAdvancedZone, networkAdvancedZone].concat(trayHosts)
         property var activeTrayHost: GlobalState.trayMenuOwner ? activeTrayHostFor(GlobalState.trayMenuOwner) : null
 
         function registerTrayHost(host) {
@@ -193,7 +194,7 @@ ShellRoot {
         implicitHeight: screen.height
         anchors.top: true
         exclusiveZone: topEdge
-        WlrLayershell.keyboardFocus: (GlobalState.locked || GlobalState.appLauncherOpened || GlobalState.clipboardOpened) ? WlrKeyboardFocus.Exclusive : (GlobalState.notificationTextFieldHovered ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None)
+        WlrLayershell.keyboardFocus: (GlobalState.locked || GlobalState.appLauncherOpened || GlobalState.clipboardOpened) ? WlrKeyboardFocus.Exclusive : ((GlobalState.notificationTextFieldHovered || GlobalState.networkTextFieldHovered) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None)
 
         mask: Region {
             x: viewRect.x
@@ -223,6 +224,10 @@ ShellRoot {
             }
             Region {
                 item: audioAdvancedZone
+                intersection: Intersection.Subtract
+            }
+            Region {
+                item: networkAdvancedZone
                 intersection: Intersection.Subtract
             }
         }
@@ -386,6 +391,27 @@ ShellRoot {
 
                 AdvancedAudio {
                     anchors.fill: parent
+                }
+            }
+
+            ZoneHost {
+                id: networkAdvancedZone
+                zone: "top"
+                open: GlobalState.networkAdvancedOpened
+                hasAnchorX: true
+                anchorRight: true
+                anchorX: GlobalState.networkAdvancedAnchorX
+                viewX: viewRect.x
+                viewY: viewRect.y - Sizes.gap
+                viewWidth: viewRect.width
+                viewHeight: viewRect.height
+                screenWidth: mainWindow.width
+                screenHeight: mainWindow.height
+                onEvicted: GlobalState.networkAdvancedOpened = false
+
+                AdvancedNetwork {
+                    anchors.fill: parent
+                    scanning: GlobalState.networkAdvancedOpened
                 }
             }
 

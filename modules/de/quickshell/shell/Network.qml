@@ -1,3 +1,5 @@
+import qs
+import "config"
 import "stylized"
 import QtQuick
 import Quickshell.Io
@@ -42,7 +44,15 @@ StylizedPaddedRectangle {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: nmguiProc.running = true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                GlobalState.networkAdvancedAnchorX = network.mapToItem(null, network.width + Sizes.gap, 0).x;
+                GlobalState.networkAdvancedOpened = !GlobalState.networkAdvancedOpened;
+                return;
+            }
+            nmguiProc.running = true;
+        }
     }
 
     child: StylizedCenterText {

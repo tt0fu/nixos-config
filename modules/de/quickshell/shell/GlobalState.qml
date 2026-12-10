@@ -5,6 +5,7 @@ import Quickshell
 
 Singleton {
     property bool notificationTextFieldHovered: false
+    property bool networkTextFieldHovered: false
     property bool notificationsShown: true
     property bool appLauncherOpened: false
     property bool clipboardOpened: false
@@ -30,4 +31,7 @@ Singleton {
 
     property bool audioAdvancedOpened: false
     property real audioAdvancedAnchorX: 0
+
+    property bool networkAdvancedOpened: false
+    property real networkAdvancedAnchorX: 0
 }
