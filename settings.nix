@@ -49,6 +49,7 @@
             core
             de
             progs."2d"
+            progs."3d".metashape
           ]
           ++ (with progs; [
             coding
