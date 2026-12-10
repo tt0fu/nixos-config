@@ -11,7 +11,7 @@
         enable = true;
         tunMode = true;
         configFile = "${config.users.users.${userSettings.username}.home}/.config/mihomo/config.yaml";
-        webui = pkgs.zashboard;
+        webui = pkgs.metacubexd;
       };
 
       services.resolved = {
