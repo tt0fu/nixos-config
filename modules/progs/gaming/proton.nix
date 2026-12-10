@@ -7,6 +7,7 @@
         pkgs.proton-ge-rtsp-bin
         pkgs.proton-rtsp-bin
       ];
+      boot.kernelModules = [ "ntsync" ];
     };
 
   deps =
