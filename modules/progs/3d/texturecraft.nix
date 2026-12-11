@@ -44,7 +44,7 @@
     in
     rustPlatform.buildRustPackage (finalAttrs: {
       pname = "texturecraft";
-      version = "0.6.1";
+      version = "0.7.2";
 
       __structuredAttrs = true;
 
@@ -57,10 +57,10 @@
         owner = "storytold";
         repo = "texturecraft";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-XuT3TLSGO4DvChp4NB71pKdpJbul9W6kUhNy752dM1A=";
+        hash = "sha256-TL9JVRYLeeqKK5yYlm3WkEoRyUKtM8z/gxMr/NXW9ws=";
       };
 
-      cargoHash = "sha256-wexsot0eXfFZ2BbgZ+BywpxVKcL6e1NPjc9Tnk7iDHY=";
+      cargoHash = "sha256-6nEl9MSS7cFwQVwfATbWswxqJsVT7TGpU5Jhzb8LWJc=";
 
       cargoBuildFlags = [
         "--package=texturecraft"
